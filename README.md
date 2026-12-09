@@ -1,4 +1,6 @@
-# SMM Panel — Mirai Pedia (Native PHP + PWA)
+# Source Code SMM Panel PHP Gratis — Mirai Pedia (Native PHP + PWA)
+
+**Download gratis:** [v1.0.0](https://github.com/rafiedotid/source-code-smm-panel-php-gratis/releases/tag/v1.0.0) — `smm-panel-mirai-pedia-v1.0.0.zip`
 
 Panel SMM (Social Media Marketing) lengkap berbasis **PHP native** untuk menjual layanan social media — seperti followers, likes, views, dan subscribers — dengan provider default **Mirai Pedia**.
 
@@ -151,7 +153,7 @@ Kompatibel dengan format API panel SMM pada umumnya, memakai parameter `key` dan
 5. Atur **cron job** (lihat bagian Cron).
 6. Login sebagai admin dan lengkapi pengaturan situs, metode pembayaran, dan provider dari panel admin.
 
-> ⚠️ **Penting:** dump database dan `config.php` bawaan berisi data contoh (termasuk akun admin contoh dan nilai default database). Segera ganti password admin dan semua kredensial default sebelum panel dipakai produksi. Karena alasan itu repo ini dibuat **private**.
+> ⚠️ **Penting:** dump database dan `config.php` bawaan berisi data contoh (termasuk akun admin contoh dan nilai default database). Segera ganti password admin dan semua kredensial default sebelum panel dipakai produksi. Repo ini **publik**, jadi jangan pernah memakai kredensial contoh ini di server produksi.
 
 ---
 
