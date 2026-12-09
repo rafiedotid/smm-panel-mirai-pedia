@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /user/
+Disallow: /api/
+Disallow: /callbacks/
+Disallow: /cron/
+
+Sitemap: http://smmpanel.test/sitemap.php

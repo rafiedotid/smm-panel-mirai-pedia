@@ -1,0 +1,5 @@
+# Folder upload publik: hanya file statis yang boleh disajikan
+<FilesMatch "\.(php|phtml|php[0-9]|phar|pl|py|cgi|asp|sh|shtml|htaccess)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

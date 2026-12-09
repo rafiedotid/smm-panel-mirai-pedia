@@ -1,0 +1,54 @@
+# Blokir file sensitif
+<FilesMatch "\.(sql|md|log|env)$">
+    Require all denied
+</FilesMatch>
+
+# Blokir akses langsung ke file PHP di folder sensitif
+<FilesMatch "^(config\.php|bootstrap\.php|Database\.php)$">
+    <If "%{REQUEST_URI} =~ m#/(config|includes)/#">
+        Require all denied
+    </If>
+</FilesMatch>
+
+# Keamanan dasar
+Options -Indexes
+
+# ----------------------------------------------------------------
+# URL bersih: sembunyikan ekstensi .php
+# GET /foo.php  -> 301 /foo   (POST tidak diarahkan agar form jalan)
+# GET /foo      -> internal /foo.php
+# Gunakan %{THE_REQUEST} supaya hanya request asli yang diredirect
+# (request internal hasil rewrite tidak diproses ulang -> anti loop).
+# ----------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # robots.txt dinamis dari setting app_url
+    RewriteCond %{REQUEST_METHOD} ^GET$
+    RewriteRule ^robots\.txt$ robots.php [END,L]
+
+    RewriteCond %{REQUEST_METHOD} ^GET$
+    RewriteCond %{THE_REQUEST} ^GET\s[^?\s]*\.php(?:\s|\?)
+    RewriteCond %{REQUEST_URI} !^/(api|callbacks|cron)($|/)
+    RewriteRule ^(.*)\.php$ /$1 [R=301,L]
+
+    # Internal rewrite /foo -> /foo.php (GET & POST; POST tidak boleh
+    # di-301 agar data form tidak hilang)
+    RewriteCond %{REQUEST_METHOD} ^(GET|POST)$
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+?)/?$ $1.php [END,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82___lsphp .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
